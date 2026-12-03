@@ -44,17 +44,17 @@ the same. A task is stored like this:
    ```html
    <button class="clear" id="clear-done">Clear completed</button>
    ```
-2. In the `<script>` section of `PAGE`, add this with the other event handlers:
-   ```js
-   document.getElementById("clear-done").onclick = () => {
-     const remaining = [];
-     fetch("/api/todos").then(r => r.json()).then(todos => {
-       // Keep only tasks that aren't done, then save the whole list
-       ...
-     });
-   };
+2. In `web.py`, add this to `Handler.do_DELETE`, before the final `else:`:
+   ```python
+   elif p == ["api", "todos", "done"]:
+       todos = [t for t in todos if not t["done"]]
    ```
-   For a simpler version, add an API route instead (see the next example).
+3. In the `<script>` section of `PAGE`, add this with the other event handlers:
+   ```js
+   document.getElementById("clear-done").onclick = () => api("DELETE", "/api/todos/done");
+   ```
+
+Restart the server after editing `web.py` (Ctrl+C, then `python web.py`) so the change takes effect.
 
 ## Example: add a new API route
 
