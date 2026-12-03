@@ -44,7 +44,7 @@ the same. A task is stored like this:
    ```html
    <button class="clear" id="clear-done">Clear completed</button>
    ```
-2. In `web.py`, add this to `Handler.do_DELETE`, before the final `else:`:
+2. In `web.py`, add this to `Handler.do_DELETE`, right after the `if p == ["api", "todos"]:` branch and **before** the `elif len(p) == 3` branch (otherwise that branch catches the request first):
    ```python
    elif p == ["api", "todos", "done"]:
        todos = [t for t in todos if not t["done"]]
